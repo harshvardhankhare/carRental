@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This is vanila js</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <div class="logo">
+                        <i class="fas fa-car"></i>
+                        <span>PremiumRides</span>
+                    </div>
+                    <div class="tagline">Luxury & Performance Cars for Every Journey</div>
+                </div>
+                <div>
+                    <div class="search-container">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search by car name, brand or features...">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+     <main class="container">
+        <div class="filters">
+            <div class="filter-group">
+                <span class="filter-label">Brand:</span>
+                <select id="brandFilter" class="filter-select">
+                    <option value="all">All Brands</option>
+                    <option value="Audi">Audi</option>
+                    <option value="BMW">BMW</option>
+                    <option value="Mercedes">Mercedes</option>
+                    <option value="Toyota">Toyota</option>
+                    <option value="Honda">Honda</option>
+                    <option value="Ford">Ford</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <span class="filter-label">Price Range:</span>
+                <select id="priceFilter" class="filter-select">
+                    <option value="all">All Prices</option>
+                    <option value="0-50000">Under ₹50,000</option>
+                    <option value="50000-100000">₹50,000 - ₹1,00,000</option>
+                    <option value="100000-200000">₹1,00,000 - ₹2,00,000</option>
+                    <option value="200000+">Over ₹2,00,000</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <span class="filter-label">Year:</span>
+                <select id="yearFilter" class="filter-select">
+                    <option value="all">All Years</option>
+                    <option value="2023">2023 & Newer</option>
+                    <option value="2020">2020 & Newer</option>
+                    <option value="2015">2015 & Newer</option>
+                    <option value="2010">2010 & Newer</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="results-info">
+            <div class="results-count" id="resultsCount">Loading cars...</div>
+            <div>
+                <select id="sortSelect" class="sort-select">
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                    <option value="year_desc">Year: Newest First</option>
+                    <option value="year_asc">Year: Oldest First</option>
+                    <option value="name_asc">Name: A to Z</option>
+                    <option value="name_desc">Name: Z to A</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="car-grid" id="carList">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Loading available cars...
+            </div>
+        </div>
+    </main>
+      <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PremiumRides</h3>
+                    <p>Your trusted partner for premium car rentals. We offer the best selection of luxury and performance vehicles for any occasion.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#">Home</a>
+                    <a href="#">Our Fleet</a>
+                    <a href="#">How It Works</a>
+                    <a href="#">Contact Us</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Luxury Lane, Mumbai</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> info@premiumrides.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 PremiumRides. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    <nav>
+
+
+        <a href="addcar.html" target="_parent">Add-Car</a>
+    </nav>
+     <h1>Hello Welocome to Car Rental</h1>
+
+      <div id="carList">
+           
+      </div>
+       
+
+    <script src="Main.js"></script>
+</body>
+</html>

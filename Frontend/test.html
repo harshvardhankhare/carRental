@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Car Rentals | Browse Our Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2a3a7c);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #4dabf7;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .search-btn {
+            background: #4dabf7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: #339af0;
+            transform: translateY(-2px);
+        }
+
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            background-color: white;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .results-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .results-count {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2a3a7c;
+        }
+
+        .sort-select {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            background-color: white;
+        }
+
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .car-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .car-img-container {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .car-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .car-card:hover .car-img {
+            transform: scale(1.05);
+        }
+
+        .car-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #4dabf7;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .car-content {
+            padding: 20px;
+        }
+
+        .car-brand {
+            color: #868e96;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .car-name {
+            color: #2a3a7c;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .car-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .car-detail {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .car-detail i {
+            color: #4dabf7;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .car-detail span {
+            font-size: 0.85rem;
+            color: #495057;
+        }
+
+        .car-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .price-amount {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2a3a7c;
+        }
+
+        .price-period {
+            color: #868e96;
+            font-size: 0.9rem;
+        }
+
+        .book-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(to right, #4dabf7, #339af0);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .book-btn:hover {
+            background: linear-gradient(to right, #339af0, #228be6);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: #495057;
+        }
+
+        .loading i {
+            color: #4dabf7;
+            margin-right: 10px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            color: #868e96;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #2a3a7c;
+            color: white;
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #4dabf7;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #b2c1e0;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4dabf7;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b2c1e0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .filters {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .car-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <div class="logo">
+                        <i class="fas fa-car"></i>
+                        <span>PremiumRides</span>
+                    </div>
+                    <div class="tagline">Luxury & Performance Cars for Every Journey</div>
+                </div>
+                <div>
+                    <div class="search-container">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search by car name, brand or features...">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="filters">
+            <div class="filter-group">
+                <span class="filter-label">Brand:</span>
+                <select id="brandFilter" class="filter-select">
+                    <option value="all">All Brands</option>
+                    <option value="Audi">Audi</option>
+                    <option value="BMW">BMW</option>
+                    <option value="Mercedes">Mercedes</option>
+                    <option value="Toyota">Toyota</option>
+                    <option value="Honda">Honda</option>
+                    <option value="Ford">Ford</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <span class="filter-label">Price Range:</span>
+                <select id="priceFilter" class="filter-select">
+                    <option value="all">All Prices</option>
+                    <option value="0-50000">Under ₹50,000</option>
+                    <option value="50000-100000">₹50,000 - ₹1,00,000</option>
+                    <option value="100000-200000">₹1,00,000 - ₹2,00,000</option>
+                    <option value="200000+">Over ₹2,00,000</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <span class="filter-label">Year:</span>
+                <select id="yearFilter" class="filter-select">
+                    <option value="all">All Years</option>
+                    <option value="2023">2023 & Newer</option>
+                    <option value="2020">2020 & Newer</option>
+                    <option value="2015">2015 & Newer</option>
+                    <option value="2010">2010 & Newer</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="results-info">
+            <div class="results-count" id="resultsCount">Loading cars...</div>
+            <div>
+                <select id="sortSelect" class="sort-select">
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                    <option value="year_desc">Year: Newest First</option>
+                    <option value="year_asc">Year: Oldest First</option>
+                    <option value="name_asc">Name: A to Z</option>
+                    <option value="name_desc">Name: Z to A</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="car-grid" id="carList">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Loading available cars...
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PremiumRides</h3>
+                    <p>Your trusted partner for premium car rentals. We offer the best selection of luxury and performance vehicles for any occasion.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#">Home</a>
+                    <a href="#">Our Fleet</a>
+                    <a href="#">How It Works</a>
+                    <a href="#">Contact Us</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Luxury Lane, Mumbai</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> info@premiumrides.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 PremiumRides. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mock data for demonstration - in real scenario, this would come from your API
+        const mockCars = [
+            {
+                id: 1,
+                carName: "Model S Performance",
+                carBrand: "Tesla",
+                carPrice: "85000",
+                manufactureYear: "2023",
+                img: "https://images.unsplash.com/photo-1614204424926-196a80bf0be8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                fuelType: "Electric",
+                seats: 5,
+                transmission: "Automatic"
+            },
+            {
+                id: 2,
+                carName: "X5 xDrive40i",
+                carBrand: "BMW",
+                carPrice: "75000",
+                manufactureYear: "2022",
+                img: "https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                fuelType: "Petrol",
+                seats: 7,
+                transmission: "Automatic"
+            },
+            {
+                id: 3,
+                carName: "E-Class Executive",
+                carBrand: "Mercedes",
+                carPrice: "72000",
+                manufactureYear: "2023",
+                img: "https://images.unsplash.com/photo-1563720223486-3298bae2c181?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                fuelType: "Diesel",
+                seats: 5,
+                transmission: "Automatic"
+            },
+            {
+                id: 4,
+                carName: "Camry Hybrid",
+                carBrand: "Toyota",
+                carPrice: "45000",
+                manufactureYear: "2021",
+                img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                fuelType: "Hybrid",
+                seats: 5,
+                transmission: "Automatic"
+            },
+            {
+                id: 5,
+                carName: "Civic Type R",
+                carBrand: "Honda",
+                carPrice: "42000",
+                manufactureYear: "2022",
+                img: "https://images.unsplash.com/photo-1593941707882-a5bba5338fe2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                fuelType: "Petrol",
+                seats: 5,
+                transmission: "Manual"
+            },
+            {
+                id: 6,
+                carName: "Mustang GT",
+                carBrand: "Ford",
+                carPrice: "68000",
+                manufactureYear: "2023",
+                img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                fuelType: "Petrol",
+                seats: 4,
+                transmission: "Automatic"
+            },
+            {
+                id: 7,
+                carName: "Q8 Premium Plus",
+                carBrand: "Audi",
+                carPrice: "81000",
+                manufactureYear: "2023",
+                img: "https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                fuelType: "Petrol",
+                seats: 5,
+                transmission: "Automatic"
+            },
+            {
+                id: 8,
+                carName: "911 Carrera",
+                carBrand: "Porsche",
+                carPrice: "125000",
+                manufactureYear: "2023",
+                img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                fuelType: "Petrol",
+                seats: 4,
+                transmission: "Automatic"
+            }
+        ];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // For demo purposes, using mock data
+            // In real implementation, you would call fetchCars() which calls your API
+            setTimeout(() => {
+                renderCars(mockCars);
+                setupFilters(mockCars);
+            }, 800);
+        });
+
+        // Original fetchCars function (for your API integration)
+        function fetchCars() {
+            fetch("http://localhost:8080/car/get")
+                .then((response) => response.json())
+                .then((data) => {
+                    renderCars(data);
+                    setupFilters(data);
+                })
+                .catch((error) => {
+                    console.error("Error fetching cars:", error);
+                    // If API fails, show mock data for demonstration
+                    renderCars(mockCars);
+                    setupFilters(mockCars);
+                });
+        }
+
+        function setupFilters(allCars) {
+            // Set up search functionality
+            document.getElementById('searchBtn').addEventListener('click', () => {
+                filterCars(allCars);
+            });
+            
+            document.getElementById('searchInput').addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') {
+                    filterCars(allCars);
+                }
+            });
+            
+            // Set up filter change events
+            document.getElementById('brandFilter').addEventListener('change', () => {
+                filterCars(allCars);
+            });
+            
+            document.getElementById('priceFilter').addEventListener('change', () => {
+                filterCars(allCars);
+            });
+            
+            document.getElementById('yearFilter').addEventListener('change', () => {
+                filterCars(allCars);
+            });
+            
+            // Set up sort functionality
+            document.getElementById('sortSelect').addEventListener('change', () => {
+                filterCars(allCars);
+            });
+        }
+
+        function filterCars(allCars) {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const selectedBrand = document.getElementById('brandFilter').value;
+            const selectedPrice = document.getElementById('priceFilter').value;
+            const selectedYear = document.getElementById('yearFilter').value;
+            const sortOption = document.getElementById('sortSelect').value;
+            
+            let filteredCars = allCars.filter(car => {
+                // Search filter
+                const matchesSearch = searchTerm === '' || 
+                    car.carName.toLowerCase().includes(searchTerm) || 
+                    car.carBrand.toLowerCase().includes(searchTerm);
+                
+                // Brand filter
+                const matchesBrand = selectedBrand === 'all' || car.carBrand === selectedBrand;
+                
+                // Price filter
+                let matchesPrice = true;
+                if (selectedPrice !== 'all') {
+                    const price = parseInt(car.carPrice);
+                    if (selectedPrice === '0-50000') matchesPrice = price < 50000;
+                    else if (selectedPrice === '50000-100000') matchesPrice = price >= 50000 && price <= 100000;
+                    else if (selectedPrice === '100000-200000') matchesPrice = price >= 100000 && price <= 200000;
+                    else if (selectedPrice === '200000+') matchesPrice = price > 200000;
+                }
+                
+                // Year filter
+                let matchesYear = true;
+                if (selectedYear !== 'all') {
+                    const year = parseInt(car.manufactureYear);
+                    const filterYear = parseInt(selectedYear);
+                    matchesYear = year >= filterYear;
+                }
+                
+                return matchesSearch && matchesBrand && matchesPrice && matchesYear;
+            });
+            
+            // Sort the filtered cars
+            filteredCars.sort((a, b) => {
+                switch(sortOption) {
+                    case 'price_asc':
+                        return parseInt(a.carPrice) - parseInt(b.carPrice);
+                    case 'price_desc':
+                        return parseInt(b.carPrice) - parseInt(a.carPrice);
+                    case 'year_desc':
+                        return parseInt(b.manufactureYear) - parseInt(a.manufactureYear);
+                    case 'year_asc':
+                        return parseInt(a.manufactureYear) - parseInt(b.manufactureYear);
+                    case 'name_asc':
+                        return a.carName.localeCompare(b.carName);
+                    case 'name_desc':
+                        return b.carName.localeCompare(a.carName);
+                    default:
+                        return 0;
+                }
+            });
+            
+            renderCars(filteredCars);
+        }
+
+        function renderCars(data) {
+            const carListDiv = document.getElementById("carList");
+            
+            // Update results count
+            document.getElementById("resultsCount").textContent = `Showing ${data.length} car${data.length !== 1 ? 's' : ''}`;
+            
+            if (data.length === 0) {
+                carListDiv.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-car"></i>
+                        <h3>No cars found</h3>
+                        <p>Try adjusting your search or filters to find what you're looking for.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            carListDiv.innerHTML = "";
+            
+            data.forEach((element) => {
+                const cardiv = document.createElement("div");
+                cardiv.className = "car-card";
+                
+                // Determine badge based on car age
+                const currentYear = new Date().getFullYear();
+                const carYear = parseInt(element.manufactureYear);
+                const carAge = currentYear - carYear;
+                
+                let badgeText = "Available";
+                if (carAge <= 1) badgeText = "New";
+                else if (carAge <= 3) badgeText = "Recent";
+                
+                cardiv.innerHTML = `
+                    <div class="car-img-container">
+                        <img src="${element.img}" alt="${element.carName}" class="car-img">
+                        <div class="car-badge">${badgeText}</div>
+                    </div>
+                    
+                    <div class="car-content">
+                        <div class="car-brand">${element.carBrand}</div>
+                        <h2 class="car-name">${element.carName}</h2>
+                        
+                        <div class="car-details">
+                            <div class="car-detail">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>${element.manufactureYear}</span>
+                            </div>
+                            <div class="car-detail">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>${element.fuelType || 'Petrol'}</span>
+                            </div>
+                            <div class="car-detail">
+                                <i class="fas fa-users"></i>
+                                <span>${element.seats || 5} Seats</span>
+                            </div>
+                            <div class="car-detail">
+                                <i class="fas fa-cog"></i>
+                                <span>${element.transmission || 'Automatic'}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="car-price">
+                            <div>
+                                <div class="price-amount">₹ ${parseInt(element.carPrice).toLocaleString()}</div>
+                                <div class="price-period">per day</div>
+                            </div>
+                        </div>
+                        
+                        <a href="carbook.html?id=${element.id}" class="book-btn">
+                            <i class="fas fa-calendar-check"></i> Book Now
+                        </a>
+                    </div>
+                `;
+                
+                carListDiv.appendChild(cardiv);
+            });
+        }
+    </script>
+</body>
+</html>
